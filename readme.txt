@@ -3,7 +3,7 @@ Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: media, folders, permissions, roles, publishpress
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.5
 Requires PHP: 7.4
 License: GPLv2 or later
