@@ -24,6 +24,9 @@ Key Features:
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-media-folder-roles/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-media-folder-roles/) first so it can be fixed.
 
+= Need help with your store? =
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
+
 == Installation ==
 
 1. Upload the `hdwebmobile-media-folder-roles` folder to the `/wp-content/plugins/` directory.
