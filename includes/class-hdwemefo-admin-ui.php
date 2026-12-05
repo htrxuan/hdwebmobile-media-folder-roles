@@ -83,7 +83,6 @@ class HDWEMEFO_Admin
             ),
             'hdwebmobile-spin-and-win' => array(
                 'name' => 'Spin & Win',
-            array('name' => 'Vendor Marketplace', 'file' => 'hdwebmobile-vendor-marketplace/hdwebmobile-vendor-marketplace.php', 'description' => 'Turn your store into a multi-vendor marketplace -- vendors can only ever touch their own products, orders, and earnings, enforced by WordPress\'s own core capability system.'),
                 'file' => 'hdwebmobile-spin-and-win/hdwebmobile-spin-and-win.php',
                 'description' => __('A gamified discount-wheel popup with server-enforced one spin per email.', 'hdwebmobile-media-folder-roles'),
             ),
@@ -129,13 +128,11 @@ class HDWEMEFO_Admin
             ),
             'hdwebmobile-product-options' => array(
                 'name' => 'Product Options & Add-ons',
-            array('name' => 'Request a Quote', 'file' => 'hdwebmobile-request-a-quote/hdwebmobile-request-a-quote.php', 'description' => 'Let customers request a custom price on any product -- only your own signed-off quote, viewed by its owner or an unguessable token, can ever become a cart price.'),
                 'file' => 'hdwebmobile-product-options-add-ons/hdwebmobile-product-options-add-ons.php',
                 'description' => __('Add paid text, dropdown, and checkbox options to products -- flat pricing only, no formulas.', 'hdwebmobile-media-folder-roles'),
             ),
             'hdwebmobile-invoices-packing-slips' => array(
                 'name' => 'Invoices & Packing Slips',
-            array('name' => 'License Key Delivery', 'file' => 'hdwebmobile-license-key-delivery/hdwebmobile-license-key-delivery.php', 'description' => 'Sell software license keys through WooCommerce -- keys are pasted or generated in wp-admin, never imported from an uploaded file.'),
                 'file' => 'hdwebmobile-invoices-packing-slips/hdwebmobile-invoices-packing-slips.php',
                 'description' => __('On-demand invoice and packing-slip documents, printable to PDF from any browser.', 'hdwebmobile-media-folder-roles'),
             ),
@@ -183,6 +180,21 @@ class HDWEMEFO_Admin
                 'name' => 'OTP Login',
                 'file' => 'hdwebmobile-otp-login/hdwebmobile-otp-login.php',
                 'description' => __('Passwordless email one-time-code login -- a session is only ever created after a hashed, single-use code is verified.', 'hdwebmobile-media-folder-roles'),
+            ),
+            'hdwebmobile-vendor-marketplace' => array(
+                'name' => 'Vendor Marketplace',
+                'file' => 'hdwebmobile-vendor-marketplace/hdwebmobile-vendor-marketplace.php',
+                'description' => __('Turn your store into a multi-vendor marketplace -- vendors can only ever touch their own products, orders, and earnings, enforced by WordPress\'s own core capability system.', 'hdwebmobile-media-folder-roles'),
+            ),
+            'hdwebmobile-request-a-quote' => array(
+                'name' => 'Request a Quote',
+                'file' => 'hdwebmobile-request-a-quote/hdwebmobile-request-a-quote.php',
+                'description' => __('Let customers request a custom price on any product -- only your own signed-off quote, viewed by its owner or an unguessable token, can ever become a cart price.', 'hdwebmobile-media-folder-roles'),
+            ),
+            'hdwebmobile-license-key-delivery' => array(
+                'name' => 'License Key Delivery',
+                'file' => 'hdwebmobile-license-key-delivery/hdwebmobile-license-key-delivery.php',
+                'description' => __('Sell software license keys through WooCommerce -- keys are pasted or generated in wp-admin, never imported from an uploaded file.', 'hdwebmobile-media-folder-roles'),
             ),
         );
 
