@@ -64,7 +64,7 @@ If you also run PublishPress Capabilities, its more granular capability controls
 == Changelog ==
 
 = 1.1.6 =
-* Security: creating, renaming and deleting folders now requires the folder-management capability (administrators by default). The buttons are hidden for other users.
+* Security: creating, renaming and deleting folders now requires the folder-management capability, given to administrators and editors by default. The buttons are hidden for other users. Editors can only rename or delete folders their own role is allowed to use, and a folder they create is opened to their own role.
 * Security: moving files now checks that the user can edit each file, that the file is not in a folder their role cannot see, and that the destination folder is allowed for their role.
 * Security: uploads are only filed into folders the uploader's role is allowed to use.
 

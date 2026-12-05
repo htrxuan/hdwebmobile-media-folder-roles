@@ -51,6 +51,17 @@ class HDWEMEFO_Permissions
                 $admin->add_cap('hdwemefo_bypass_restrictions');
             }
         }
+
+        // Editors manage folders too (create, rename, delete), but only folders their own role
+        // is allowed to use; they do not bypass restrictions. Granted once, so a site owner who
+        // later removes the capability from editors keeps it removed.
+        if ((int) get_option('hdwemefo_caps_version', 0) < 2) {
+            $editor = get_role('editor');
+            if ($editor && !$editor->has_cap('hdwemefo_manage_folders')) {
+                $editor->add_cap('hdwemefo_manage_folders');
+            }
+            update_option('hdwemefo_caps_version', 2, false);
+        }
     }
 
     public function add_permission_fields($term, $taxonomy)

@@ -297,7 +297,8 @@ class HDWEMEFO_Sidebar
 
         $name = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
         $parent = isset($_POST['parent']) ? intval($_POST['parent']) : 0;
-        if ($parent < 0 || ($parent > 0 && !term_exists($parent, HDWEMEFO_TAXONOMY))) {
+        $permissions = HDWEMEFO_Permissions::get_instance();
+        if ($parent < 0 || ($parent > 0 && !$permissions->user_can_use_folder($parent))) {
             $parent = 0;
         }
 
@@ -308,6 +309,13 @@ class HDWEMEFO_Sidebar
         $result = wp_insert_term($name, HDWEMEFO_TAXONOMY, array('parent' => $parent));
         if (is_wp_error($result)) {
             wp_send_json_error($result->get_error_message());
+        }
+
+        // A folder created by someone who does not bypass restrictions is opened to their own
+        // roles, so they can see and use what they just made (and no other role can, until an
+        // administrator changes it).
+        if (!current_user_can('hdwemefo_bypass_restrictions')) {
+            update_term_meta($result['term_id'], 'hdwemefo_allowed_roles', array_values((array) wp_get_current_user()->roles));
         }
 
         wp_send_json_success(array('id' => $result['term_id'], 'name' => $name, 'parent' => $parent));
@@ -328,6 +336,9 @@ class HDWEMEFO_Sidebar
 
         if (!$id || empty($name)) {
             wp_send_json_error(__('Invalid data', 'hdwebmobile-media-folder-roles'));
+        }
+        if (!HDWEMEFO_Permissions::get_instance()->user_can_use_folder($id)) {
+            wp_send_json_error(array('message' => __('You are not allowed to rename this folder.', 'hdwebmobile-media-folder-roles')), 403);
         }
 
         $result = wp_update_term($id, HDWEMEFO_TAXONOMY, array('name' => $name));
@@ -352,6 +363,9 @@ class HDWEMEFO_Sidebar
 
         if (!$id) {
             wp_send_json_error(__('Invalid ID', 'hdwebmobile-media-folder-roles'));
+        }
+        if (!HDWEMEFO_Permissions::get_instance()->user_can_use_folder($id)) {
+            wp_send_json_error(array('message' => __('You are not allowed to delete this folder.', 'hdwebmobile-media-folder-roles')), 403);
         }
 
         $result = wp_delete_term($id, HDWEMEFO_TAXONOMY);
