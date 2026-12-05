@@ -4,7 +4,7 @@ Donate link: https://paypal.me/htrxuan/20
 Tags: media folders, media library, file manager, folder permissions, user roles
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -80,6 +80,9 @@ If you use a role editor plugin, you can give the `hdwemefo_manage_folders` capa
 
 == Changelog ==
 
+= 1.1.7 =
+* New Settings > Media Folder Roles page that lists other plugins by the same author. Folder permissions are still set on each folder's edit screen.
+
 = 1.1.6 =
 * Security: creating, renaming and deleting folders now requires the folder-management capability, given to administrators and editors by default. The buttons are hidden for other users. Editors can only rename or delete folders their own role is allowed to use, and a folder they create is opened to their own role.
 * Security: moving files now checks that the user can edit each file, that the file is not in a folder their role cannot see, and that the destination folder is allowed for their role.
@@ -105,6 +108,9 @@ If you use a role editor plugin, you can give the `hdwemefo_manage_folders` capa
 * Initial release with branding update and hdwemefo_ prefix.
 
 == Upgrade Notice ==
+
+= 1.1.7 =
+Adds a small Settings page; no change to folder permissions.
 
 = 1.1.6 =
 Security release: folder restrictions are now enforced for every folder action. Update recommended.
