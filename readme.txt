@@ -4,7 +4,7 @@ Donate link: https://paypal.me/htrxuan/20
 Tags: media, folders, permissions, roles, publishpress
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -63,6 +63,11 @@ If you also run PublishPress Capabilities, its more granular capability controls
 
 == Changelog ==
 
+= 1.1.6 =
+* Security: creating, renaming and deleting folders now requires the folder-management capability (administrators by default). The buttons are hidden for other users.
+* Security: moving files now checks that the user can edit each file, that the file is not in a folder their role cannot see, and that the destination folder is allowed for their role.
+* Security: uploads are only filed into folders the uploader's role is allowed to use.
+
 = 1.1.5 =
 * Confirmed compatibility with WordPress 7.1.
 
@@ -81,3 +86,8 @@ If you also run PublishPress Capabilities, its more granular capability controls
 
 = 1.0.0 =
 * Initial release with branding update and hdwemefo_ prefix.
+
+== Upgrade Notice ==
+
+= 1.1.6 =
+Security release: folder restrictions are now enforced for every folder action. Update recommended.

@@ -230,6 +230,48 @@ class HDWEMEFO_Permissions
         return $allowed_ids;
     }
 
+    /**
+     * Whether the current user may see and put files into this folder: users with the bypass
+     * capability may use any folder, everyone else only the folders their role is allowed.
+     */
+    public function user_can_use_folder($term_id)
+    {
+        $term_id = (int) $term_id;
+        if ($term_id <= 0 || !term_exists($term_id, HDWEMEFO_TAXONOMY)) {
+            return false;
+        }
+        if (current_user_can('hdwemefo_bypass_restrictions')) {
+            return true;
+        }
+        return in_array($term_id, array_map('intval', $this->get_allowed_folder_ids()), true);
+    }
+
+    /**
+     * Whether the current user may file this attachment: it must be an attachment they can
+     * edit, and (unless they bypass restrictions) it must not sit in a folder they cannot see.
+     */
+    public function user_can_move_attachment($attachment_id)
+    {
+        $attachment_id = (int) $attachment_id;
+        if ($attachment_id <= 0 || 'attachment' !== get_post_type($attachment_id) || !current_user_can('edit_post', $attachment_id)) {
+            return false;
+        }
+        if (current_user_can('hdwemefo_bypass_restrictions')) {
+            return true;
+        }
+        $current = wp_get_object_terms($attachment_id, HDWEMEFO_TAXONOMY, array('fields' => 'ids'));
+        if (is_wp_error($current)) {
+            return false;
+        }
+        $allowed = array_map('intval', $this->get_allowed_folder_ids());
+        foreach ($current as $folder_id) {
+            if (!in_array((int) $folder_id, $allowed, true)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public function auto_assign_folder($attachment_id)
     {
         if (!is_user_logged_in() || !current_user_can('upload_files')) {
@@ -277,7 +319,7 @@ class HDWEMEFO_Permissions
             }
         }
 
-        if ($term_id) {
+        if ($term_id && $this->user_can_use_folder($term_id)) {
             wp_set_object_terms($attachment_id, array($term_id), HDWEMEFO_TAXONOMY);
         }
     }
