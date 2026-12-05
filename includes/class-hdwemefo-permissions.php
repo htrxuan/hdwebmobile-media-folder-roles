@@ -36,7 +36,7 @@ class HDWEMEFO_Permissions
         // Hook for auto-assigning folder on upload
         add_action('add_attachment', array($this, 'auto_assign_folder'));
 
-        // Register capabilities for PublishPress
+        // Register the plugin capabilities so role editors can assign them
         add_action('init', array($this, 'register_capabilities'));
     }
 

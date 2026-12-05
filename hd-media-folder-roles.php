@@ -3,7 +3,7 @@
 /**
  * Plugin Name: HDWebmobile Media Folder Roles
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-media-folder-roles/
- * Description: Manage media folders and set role-based permissions, compatible with PublishPress Capabilities.
+ * Description: Organize the Media Library into folders and restrict folder access by user role.
  * Version: 1.1.6
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/

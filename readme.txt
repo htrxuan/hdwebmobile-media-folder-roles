@@ -1,7 +1,7 @@
 === HDWebmobile Media Folder Roles ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: media, folders, permissions, roles, publishpress
+Tags: media folders, media library, file manager, folder permissions, user roles
 Requires at least: 5.8
 Tested up to: 7.2
 Stable tag: 1.1.6
@@ -9,7 +9,7 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage media folders and set role-based permissions for your WordPress Media Library. Compatible with PublishPress Capabilities.
+Organize your WordPress Media Library into drag-and-drop hierarchical folders and restrict folder visibility or editing by user role.
 
 == Description ==
 
@@ -19,7 +19,7 @@ Key Features:
 * Create and manage hierarchical media folders.
 * Assign role-based permissions to each folder.
 * Restrict media viewing and editing based on folder permissions.
-* Fully compatible with PublishPress Capabilities for advanced role management.
+* Works with role editor plugins: give the `hdwemefo_manage_folders` capability to any role for advanced role management.
 
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-media-folder-roles/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-media-folder-roles/) first so it can be fixed.
@@ -32,6 +32,23 @@ This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPr
 1. Upload the `hdwebmobile-media-folder-roles` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 3. Go to Media > Folders to start organizing your library.
+
+== Frequently Asked Questions ==
+
+= Does it need WooCommerce? =
+No. It works on any WordPress site, with or without WooCommerce.
+
+= Who can create and manage folders? =
+Administrators and Editors, by default. Other roles can be given the `hdwemefo_manage_folders` capability with a role editor. Users can only rename or delete folders their own role is allowed to use.
+
+= Does it move or rename my files? =
+No. Folders only organise the Media Library. Files stay where they are, and their URLs do not change.
+
+= Will it work with my theme? =
+Yes. Everything happens in wp-admin, so your theme makes no difference.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
@@ -52,8 +69,8 @@ Open **Media > Library** and you'll see a **Folders** panel added to the left of
 = 4. What non-admin users see =
 Once you save role restrictions on a folder, any logged-in user whose role isn't on that folder's Allowed Roles list will simply not see that folder or its media in their own Media Library — the filtering happens automatically on both the classic list view and the AJAX-driven media grid/uploader, so it applies consistently everywhere media is selected (post editor, featured image, etc.).
 
-= 5. Using PublishPress Capabilities (optional) =
-If you also run PublishPress Capabilities, its more granular capability controls layer on top of this plugin's role-based folder access without any extra setup — this plugin doesn't require PublishPress Capabilities to work on its own.
+= 5. Using a role editor (optional) =
+If you use a role editor plugin, you can give the `hdwemefo_manage_folders` capability to more roles. This plugin works on its own without one.
 
 == Screenshots ==
 
